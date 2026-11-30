@@ -1,0 +1,36 @@
+[project]
+name = "perfil-penitenciario-sneep"
+version = "0.1.0"
+description = "TP integrador de Análisis de Datos (CEIA - FIUBA): EDA y preprocesamiento del censo SNEEP 2023"
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "numpy",
+    "pandas",
+    "pyarrow",
+    "matplotlib",
+    "seaborn",
+    "scipy",
+    "statsmodels",
+    "scikit-learn",
+    "missingno",
+    "category-encoders",
+    "imbalanced-learn",
+]
+
+[dependency-groups]
+dev = [
+    "jupyterlab",
+    "ipykernel",
+    "ruff",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/sneep"]
+
+[tool.ruff]
+line-length = 100
