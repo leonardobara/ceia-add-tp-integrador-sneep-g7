@@ -20,8 +20,8 @@ Se actualiza a medida que avanza el trabajo.
 ## 📊 01 · EDA — pendientes
 
 - [x] §5: completar la tipología de faltantes (estructural / MCAR / MAR / MNAR)
-- [ ] §6: errores detectados (ver tabla abajo) + outliers de `edad`
-- [ ] §7: conclusiones + decisiones para el preprocesamiento
+- [x] §6: errores detectados (ver tabla abajo) + outliers de `edad`
+- [x] §7: conclusiones + decisiones para el preprocesamiento
 
 ### Errores e inconsistencias detectados
 
@@ -30,6 +30,7 @@ Se actualiza a medida que avanza el trabajo.
 | `edad = 0` (código de faltante) | 1.145 | → NaN |
 | Edad 16–17 años en establecimientos de adultos | 12 | Revisar; documentar |
 | Procesados con `fecha_condenado` (posible condena no firme o causa anterior) | 1.620 | Columna excluida por leakage; documentar |
+| Sanción aplicada sin infracción registrada | 1.257 | Inconsistencia entre `tipo_infraccion` y `sancion_aplicada`; se documenta |
 | `delito3` cargado sin `delito2` | 3 | Sin impacto en `cantidad_delitos`; documentar |
 | Binarias Sí/No con `0 = sin datos` (no lo detecta `isna()`) | según variable | → NaN |
 
