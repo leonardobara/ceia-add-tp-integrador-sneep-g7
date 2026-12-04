@@ -9,7 +9,7 @@
 ## 1. Dataset ✅
 
 Censo 2023 del SNEEP (Ministerio de Justicia de la Nación).  
-111.967 filas × 94 columnas. Una fila = una persona privada de libertad.  
+111.967 filas × 86 columnas (archivo `sneep-2023.csv` de Leo, el que usa todo el repo). Una fila = una persona privada de libertad.  
 Ver detalles en [`datos/README.md`](datos/README.md) y [`docs/diccionario-datos.md`](docs/diccionario-datos.md).
 
 ---
@@ -18,10 +18,10 @@ Ver detalles en [`datos/README.md`](datos/README.md) y [`docs/diccionario-datos.
 
 | Estado | Sub-ítem | Notebook | Descripción del avance |
 |:---:|---|---|---|
-| ✅ | Cargar el dataset proporcionado y realizar un análisis exploratorio de los datos | `00-caracterizacion` | `df = pd.read_csv(...)` → shape `(111967, 94)` |
+| ✅ | Cargar el dataset proporcionado y realizar un análisis exploratorio de los datos | `00-caracterizacion` | `df = pd.read_csv(...)` → 111.967 filas × 86 columnas. El output guardado en `00` muestra 94 porque se ejecutó con otra versión del CSV: conviene reejecutarlo |
 | ✅ | Describir las características principales del dataset, incluyendo el número de observaciones, número de variables y tipos de datos | `00-caracterizacion` | Tabla con dtype, % nulos, cardinalidad y ejemplos por columna; `df.info()` |
 | ✅ | Identificar patrones generales y distribuciones | `00-caracterizacion` · `01-eda` | Distribuciones de situación legal, género (95.7% varones), edad (mediana 34, IQR 15, asimetría 0.92), top-10 delitos, duración de condena. Tabla de tipos: 29 nominales, 3 ordinales, 1 numérica, 1 fecha |
-| ⚠️ | Identificar errores, outliers (anomalías), valores faltantes y su tipo (MCAR, MAR, MNAR, estructural/por diseño) | `00-caracterizacion` · `00b-seleccion-target` · `01-eda` | Top-10 nulos identificados; `edad = 0` como faltante MNAR (1.134 casos); faltantes de `es_reincidente` y bloque de condena clasificados como **estructurales**. Outliers de `edad`: IQR límite 64 años (2.443 casos, 2.23%), z-score 1.006 casos — valores reales, no se eliminan. **Pendiente:** missingno y tabla sistemática MCAR/MAR/MNAR → `01-eda` sec. 5 (Leo) |
+| ✅ | Identificar errores, outliers (anomalías), valores faltantes y su tipo (MCAR, MAR, MNAR, estructural/por diseño) | `00-caracterizacion` · `01-eda` | Faltantes explícitos y códigos disfrazados (`edad = 0`, binarias con 0 = sin dato) en §5.1; patrón con missingno en §5.2; relación del faltante con el target en §5.3; tipología en §5.4 con el tratamiento hacia el preprocesamiento (estructurales y MAR, según la variable). Outliers de `edad` en §6: IQR con límite 64 años (2.443 casos, 2,23 %) y z-score 1.006 casos; son valores reales y se conservan. Errores e inconsistencias en la tabla de §6.1 |
 
 ---
 
@@ -48,11 +48,11 @@ Ver detalles en [`datos/README.md`](datos/README.md) y [`docs/diccionario-datos.
 
 | Estado | Sub-ítem | Notebook | Descripción del avance |
 |:---:|---|---|---|
-| 🔲 | Realizar una limpieza general del dataset, eliminando o corrigiendo datos inconsistentes o irrelevantes | `02-preprocesamiento` | Pendiente |
-| 🔲 | Realizar el split del dataset (ej: train y test) | `02-preprocesamiento` | Pendiente |
-| 🔲 | Identificar y tratar los valores faltantes en el dataset | `02-preprocesamiento` | Pendiente |
-| 🔲 | Detectar y manejar los outliers utilizando técnicas estadísticas o visuales apropiadas | `02-preprocesamiento` | Pendiente |
-| 🔲 | Escalar/normalizar los features | `02-preprocesamiento` | Pendiente |
+| ✅ | Realizar una limpieza general del dataset, eliminando o corrigiendo datos inconsistentes o irrelevantes | `02-preprocesamiento` | `edad = 0` y los códigos 0 de las binarias pasan a NaN. Se elimina `mujer_tiene_hijos_intramuro` y `delito2`–`delito5` (resumidas en `cantidad_delitos`). Queda documentada, sin corregir, la inconsistencia de 240 casos en train con detención antes de los 16 años |
+| ✅ | Realizar el split del dataset (ej: train y test) | `02-preprocesamiento` | 70/30 con `stratify` y `random_state=42`: train 77.567 y test 33.244 filas, con 60,8 % de condenados en ambos |
+| ✅ | Identificar y tratar los valores faltantes en el dataset | `02-preprocesamiento` | Imputación ajustada solo con train: mediana para `edad` y `anios_detenido`, moda para las binarias y "Sin dato" para las categóricas. Resultado: 0 faltantes en train y test |
+| ✅ | Detectar y manejar los outliers utilizando técnicas estadísticas o visuales apropiadas | `02-preprocesamiento` | IQR sobre `edad` (límite 64,5 años, 2,23 %) y `anios_detenido` (límite 9,6 años, 5,50 %). Se conservan por ser valores plausibles, sin winsorizar ni eliminar filas |
+| ✅ | Escalar/normalizar los features | `02-preprocesamiento` | `RobustScaler` para `edad`, `anios_detenido`, `establecimiento_freq` y `establecimiento_te`; `MinMaxScaler` para ordinales y conteos; binarias y one-hot sin escalar. Ajustado solo con train. Incluye comparación contra `StandardScaler` sobre `anios_detenido`. Pendiente: confirmar con el material de clase que `RobustScaler` se vio |
 
 ---
 
@@ -60,9 +60,9 @@ Ver detalles en [`datos/README.md`](datos/README.md) y [`docs/diccionario-datos.
 
 | Estado | Sub-ítem | Notebook | Descripción del avance |
 |:---:|---|---|---|
-| 🔲 | Crear nuevos features en caso de ser necesario. Justificar | `02-preprocesamiento` | Pendiente |
-| 🔲 | Aplicar técnicas de conversión de variables: codificación, discretización | `02-preprocesamiento` | Pendiente — one-hot (baja cardinalidad), ordinal (`nivel_instruccion`), target/frequency encoding (`delito1`, `establecimiento`) |
-| 🔲 | Analizar el balance/desbalance de clases (en el caso que se trate de un problema de clasificación) | `02-preprocesamiento` | Pendiente — distribución conocida: 60.8% condenados / 39.2% procesados |
+| ✅ | Crear nuevos features en caso de ser necesario. Justificar | `02-preprocesamiento` | `cantidad_delitos`, `es_federal`, `es_extranjero` y `anios_detenido`, calculados por fila antes del split. Falta decidir si `anios_detenido` se conserva |
+| ✅ | Aplicar técnicas de conversión de variables: codificación, discretización | `02-preprocesamiento` | Discretización: `rango_edad` con cortes por década. Ordinal: `nivel_instruccion`, `calificacion_conducta`, `horas_trabajo_remunerado`, `rango_edad`. One-hot con `min_frequency` 0,5 % para las nominales. `delito1` top 10 + "Otros". `establecimiento` con frequency encoding y target encoding con validación cruzada (la elección final se hace en `03`) |
+| 🔲 | Analizar el balance/desbalance de clases (en el caso que se trate de un problema de clasificación) | `02-preprocesamiento` | Pendiente — el split ya muestra 60,8 % condenados y 39,2 % procesados en train y test; falta la sección de análisis y la decisión. El notebook todavía no la tiene |
 | 🔲 | Proponer y aplicar mecanismos de balance en caso de ser necesario y justificar la selección | `02-preprocesamiento` | Pendiente |
 
 ---
