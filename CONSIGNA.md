@@ -48,7 +48,7 @@ Ver detalles en [`datos/README.md`](datos/README.md) y [`docs/diccionario-datos.
 
 | Estado | Sub-ítem | Notebook | Descripción del avance |
 |:---:|---|---|---|
-| ✅ | Realizar una limpieza general del dataset, eliminando o corrigiendo datos inconsistentes o irrelevantes | `02-preprocesamiento` | `edad = 0` y los códigos 0 de las binarias pasan a NaN. Se elimina `mujer_tiene_hijos_intramuro` y `delito2`–`delito5` (resumidas en `cantidad_delitos`). Queda documentada, sin corregir, la inconsistencia de 240 casos en train con detención antes de los 16 años |
+| ✅ | Realizar una limpieza general del dataset, eliminando o corrigiendo datos inconsistentes o irrelevantes | `02-preprocesamiento` | `edad = 0` y los códigos 0 de las binarias pasan a NaN. Se elimina `mujer_tiene_hijos_intramuro` y `delito2`–`delito5` (resumidas en `cantidad_delitos`). Queda documentada, sin corregir, la inconsistencia de 240 casos en train con detención antes de los 16 años. Pendiente: `03b` muestra que `anios_detenido` se conserva, así que esos 240 casos deberían pasar a NaN antes de imputar |
 | ✅ | Realizar el split del dataset (ej: train y test) | `02-preprocesamiento` | 70/30 con `stratify` y `random_state=42`: train 77.567 y test 33.244 filas, con 60,8 % de condenados en ambos |
 | ✅ | Identificar y tratar los valores faltantes en el dataset | `02-preprocesamiento` | Imputación ajustada solo con train: mediana para `edad` y `anios_detenido`, moda para las binarias y "Sin dato" para las categóricas. Resultado: 0 faltantes en train y test |
 | ✅ | Detectar y manejar los outliers utilizando técnicas estadísticas o visuales apropiadas | `02-preprocesamiento` | IQR sobre `edad` (límite 64,5 años, 2,23 %) y `anios_detenido` (límite 9,6 años, 5,50 %). Se conservan por ser valores plausibles, sin winsorizar ni eliminar filas |
@@ -62,8 +62,8 @@ Ver detalles en [`datos/README.md`](datos/README.md) y [`docs/diccionario-datos.
 |:---:|---|---|---|
 | ✅ | Crear nuevos features en caso de ser necesario. Justificar | `02-preprocesamiento` | `cantidad_delitos`, `es_federal`, `es_extranjero` y `anios_detenido`, calculados por fila antes del split. Falta decidir si `anios_detenido` se conserva |
 | ✅ | Aplicar técnicas de conversión de variables: codificación, discretización | `02-preprocesamiento` | Discretización: `rango_edad` con cortes por década. Ordinal: `nivel_instruccion`, `calificacion_conducta`, `horas_trabajo_remunerado`, `rango_edad`. One-hot con `min_frequency` 0,5 % para las nominales. `delito1` top 10 + "Otros". `establecimiento` con frequency encoding y target encoding con validación cruzada (la elección final se hace en `03`) |
-| 🔲 | Analizar el balance/desbalance de clases (en el caso que se trate de un problema de clasificación) | `02-preprocesamiento` | Pendiente — el split ya muestra 60,8 % condenados y 39,2 % procesados en train y test; falta la sección de análisis y la decisión. El notebook todavía no la tiene |
-| 🔲 | Proponer y aplicar mecanismos de balance en caso de ser necesario y justificar la selección | `02-preprocesamiento` | Pendiente |
+| ✅ | Analizar el balance/desbalance de clases (en el caso que se trate de un problema de clasificación) | `02b-balanceo` | 60,8 % condenados y 39,2 % procesados en train y test (razón 1,55 a 1, entropía de Shannon 0,966 sobre un máximo de 1). Gráfico y tabla comparativa del original contra SMOTE y undersampling |
+| ✅ | Proponer y aplicar mecanismos de balance en caso de ser necesario y justificar la selección | `02b-balanceo` | Se aplicaron `SMOTE` y `RandomUnderSampler` solo sobre train y se compararon con un RandomForest de referencia: el F1 macro queda entre 0,803 y 0,810 en las cuatro variantes. Decisión: no remuestrear y usar `class_weight="balanced"` si se entrena un modelo. Limitación: una sola partición y una semilla |
 
 ---
 
@@ -71,8 +71,8 @@ Ver detalles en [`datos/README.md`](datos/README.md) y [`docs/diccionario-datos.
 
 | Estado | Sub-ítem | Notebook | Descripción del avance |
 |:---:|---|---|---|
-| 🔲 | Evaluar relaciones entre variables (Spearman, V de Cramer, etc.) y realizar una selección de features con los mecanismos vistos en clase (ANOVA, Chi cuadrado, Información Mutua) | `03-seleccion-features` | Pendiente — V de Cramér ya calculado en `01-eda`, falta ANOVA, chi², información mutua |
-| 🔲 | Implementar la técnica de extracción de features vista en clase (PCA). Evaluar ventajas y desventajas de la reducción | `03-seleccion-features` | Pendiente |
+| ✅ | Evaluar relaciones entre variables (Spearman, V de Cramer, etc.) y realizar una selección de features con los mecanismos vistos en clase (ANOVA, Chi cuadrado, Información Mutua) | `03b-seleccion-features` | Spearman entre numéricas y V de Cramér entre categóricas (con heatmaps). ANOVA, chi² e información mutua comparados por variable original. Se verificaron los supuestos de ANOVA (no se cumplen). Selección en dos pasos (redundancia y relevancia): de 35 variables a 19 y de 165 a 74 columnas, con una pérdida de 0,006 de F1 macro |
+| ✅ | Implementar la técnica de extracción de features vista en clase (PCA). Evaluar ventajas y desventajas de la reducción | `03b-seleccion-features` | PCA con `StandardScaler`, ajustado solo con train: 85 componentes para el 90 % de la varianza, de 165 columnas. Sin separación de clases en PC1–PC2 y peor desempeño (F1 macro 0,758 contra 0,810). Conclusión: se implementa y se evalúa, pero no se usa en el modelo |
 
 ---
 
@@ -85,5 +85,16 @@ Ver detalles en [`datos/README.md`](datos/README.md) y [`docs/diccionario-datos.
 | 🔲 | Formulario de entrega enviado antes del domingo 6/12/2026 (un formulario por grupo) |
 
 ---
+
+---
+
+## 9. Pendientes abiertos (fuera de los sub-ítems de la consigna)
+
+| Estado | Ítem |
+|:---:|---|
+| 🔲 | Commitear y subir `02b-balanceo` y `03b-seleccion-features`, y que Leo los revise |
+| 🔲 | Decidir si `02b` y `03b` se integran al `02` y `03` o se reemplazan, y actualizar el README |
+| 🔲 | Pasar a NaN los 240 casos con detención antes de los 16 años antes de imputar, y reejecutar `02b` y `03b` |
+| 🔲 | Confirmar con el material de clase que `RobustScaler` se vio. En el repo de los profesores solo aparecen `StandardScaler` y `MinMaxScaler` |
 
 **Referencias de estado:** ✅ listo · ⚠️ parcial · 🔲 pendiente
