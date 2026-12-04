@@ -1,6 +1,6 @@
 # Consigna — TP Integrador · Análisis de Datos · CEIA FIUBA 5B 2026
 
-**Integrantes:** Leonardo Barahona · Braian Torrealba  
+**Integrantes:** Leonardo Barahona · Brayan Torrealba  
 **Dataset:** Censo SNEEP 2023 — Sistema Nacional de Estadísticas sobre Ejecución de la Pena  
 **Entrega:** domingo 6/12/2026 · Coloquio individual: miércoles 9/12/2026
 

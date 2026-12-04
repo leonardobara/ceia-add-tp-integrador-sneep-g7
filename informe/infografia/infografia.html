@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Perfil de la población penitenciaria argentina</title>
+<style>
+@page { size: 1200px 4558px; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #FFFFFF; }
+body { width: 1200px; font-family: "Segoe UI", Arial, sans-serif; color: #2B2433; font-size: 16px; line-height: 1.45; }
+.hero { background: linear-gradient(135deg, #4A2F43 0%, #734B67 60%, #596781 100%); color: white; padding: 52px 60px 40px; }
+.hero h1 { font-size: 46px; line-height: 1.1; letter-spacing: -0.5px; max-width: 900px; }
+.hero p { font-size: 20px; margin-top: 14px; max-width: 880px; opacity: 0.95; }
+.hero small { display: block; margin-top: 22px; font-size: 14px; opacity: 0.8; }
+.kpis { display: flex; gap: 18px; padding: 0 60px; margin-top: -34px; }
+.kpi { flex: 1; background: white; border-radius: 14px; padding: 18px 16px; text-align: center; box-shadow: 0 6px 18px rgba(43,36,51,0.16); }
+.kpi b { display: block; font-size: 34px; color: #734B67; line-height: 1.1; }
+.kpi span { font-size: 14px; color: #596781; }
+section { padding: 38px 60px 6px; }
+section.alt { background: #F6F3F7; margin-top: 30px; padding-bottom: 34px; }
+.num { display: inline-block; width: 38px; height: 38px; line-height: 38px; text-align: center; border-radius: 50%; background: #734B67; color: white; font-weight: 700; margin-right: 12px; }
+h2 { font-size: 27px; color: #4A2F43; margin-bottom: 8px; }
+.lead { font-size: 17px; color: #3b3344; max-width: 1060px; margin-bottom: 18px; }
+.row { display: flex; gap: 34px; align-items: center; }
+.row > * { flex: 1; }
+.row img { width: 100%; display: block; }
+.stat { display: flex; gap: 14px; margin-top: 14px; }
+.stat div { flex: 1; background: white; border-left: 5px solid #734B67; padding: 10px 14px; border-radius: 6px; box-shadow: 0 2px 8px rgba(43,36,51,0.10); }
+.stat b { display: block; font-size: 26px; color: #734B67; }
+.stat span { font-size: 13.5px; color: #596781; }
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.card { background: white; border-radius: 14px; padding: 20px 22px; box-shadow: 0 3px 12px rgba(43,36,51,0.12); border-top: 5px solid #734B67; }
+.card h3 { font-size: 20px; color: #4A2F43; margin-bottom: 6px; }
+.card .big { font-size: 40px; font-weight: 800; color: #734B67; line-height: 1; }
+.card img { width: 100%; margin-top: 8px; }
+.chips { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
+.chips span { background: #EFEAF0; color: #4A2F43; border-radius: 20px; padding: 4px 12px; font-size: 13.5px; }
+.pipe { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 6px; }
+.step { background: white; border-radius: 12px; padding: 16px 16px 14px; box-shadow: 0 3px 10px rgba(43,36,51,0.12); position: relative; }
+.step i { font-style: normal; font-weight: 800; color: white; background: #596781; border-radius: 50%; width: 28px; height: 28px; line-height: 28px; text-align: center; display: inline-block; margin-bottom: 6px; }
+.step b { display: block; font-size: 17px; color: #4A2F43; }
+.step p { font-size: 14.5px; margin-top: 4px; color: #3b3344; }
+.callout { margin-top: 16px; padding: 14px 18px; border-radius: 10px; background: #EFEAF0; border-left: 6px solid #734B67; font-size: 16.5px; }
+.callout b { color: #4A2F43; }
+.two { display: flex; gap: 26px; }
+.two > div { flex: 1; }
+.two img { width: 100%; }
+.cap { font-size: 13.5px; color: #596781; text-align: center; margin-top: 4px; }
+ul.concl { list-style: none; }
+ul.concl li { background: white; border-radius: 10px; padding: 12px 16px 12px 46px; margin-bottom: 10px; position: relative; box-shadow: 0 2px 8px rgba(43,36,51,0.10); font-size: 16.5px; }
+ul.concl li:before { content: "✓"; position: absolute; left: 15px; top: 11px; color: #734B67; font-weight: 800; font-size: 20px; }
+ul.concl li.warn:before { content: "!"; color: #B5543C; }
+footer { background: #2B2433; color: #D8D2DC; padding: 22px 60px; margin-top: 10px; font-size: 13.5px; line-height: 1.6; }
+footer b { color: white; }
+</style></head><body>
+
+<div class="hero">
+  <h1>Perfil de la población penitenciaria argentina</h1>
+  <p>Cómo preparar los datos del censo SNEEP 2023 para predecir si una persona está <b>condenada</b> o <b>procesada</b>.</p>
+  <small>TP integrador · Análisis de Datos · CEIA FIUBA 5B 2026 · Leonardo Barahona y Brayan Torrealba</small>
+</div>
+<div class="kpis">
+  <div class="kpi"><b>111.967</b><span>personas censadas</span></div>
+  <div class="kpi"><b>86</b><span>variables originales</span></div>
+  <div class="kpi"><b>110.811</b><span>personas en el modelo</span></div>
+  <div class="kpi"><b>60,8 %</b><span>condenadas</span></div>
+</div>
+
+<section>
+  <h2><span class="num">1</span>Los datos</h2>
+  <p class="lead">Cada fila es una persona privada de libertad. La fuente es el Sistema Nacional de Estadísticas sobre Ejecución de la Pena (SNEEP), con datos abiertos del Ministerio de Justicia.</p>
+  <div class="row">
+    <div><img src="assets/edad.png" alt="Distribución de edad"><div class="cap">Distribución de la edad. La mitad tiene 34 años o menos.</div></div>
+    <div>
+      <div class="stat" style="flex-direction:column">
+        <div><b>95,7 %</b><span>son varones</span></div>
+        <div><b>34 años</b><span>edad mediana</span></div>
+        <div><b>50,4 %</b><span>está en la provincia de Buenos Aires</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <h2><span class="num">2</span>La pregunta</h2>
+  <div class="row">
+    <div>
+      <p class="lead">¿Se puede distinguir a una persona condenada de una procesada usando solo su perfil y su historia, sin conocer la condena?</p>
+      <p class="lead">Es un problema de <b>clasificación binaria</b>: <b>condenada</b> es quien ya tiene sentencia y <b>procesada</b> quien está detenida sin condena firme. Se excluyen 1.156 personas de dos categorías muy poco frecuentes (inimputables y otra situación).</p>
+      <p class="lead" style="font-size:15px;color:#596781">El objetivo del trabajo es académico: practicar el análisis y la preparación de los datos. No se entrena un modelo final.</p>
+    </div>
+    <div style="max-width:330px"><img src="assets/target.png" alt="Condenadas y procesadas"></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">3</span>Los desafíos de los datos</h2>
+  <div class="cards">
+    <div class="card"><h3>Fuga de información</h3>
+      <div class="big">21</div>
+      <p>columnas describen la condena. Solo existen si ya se conoce la respuesta, así que se excluyen: un modelo que las use haría trampa.</p>
+      <div class="chips"><span>duración de la condena</span><span>tipo de condena</span><span>reincidencia</span><span>salidas transitorias</span><span>período de progresividad</span><span>reducción de pena</span><span>fecha de condena</span></div></div>
+    <div class="card"><h3>Faltantes por diseño</h3>
+      <p>Los delitos 2 a 5 y la sanción aplicada están vacíos porque no corresponden, no por error de carga.</p>
+      <img src="assets/faltantes.png" alt="Faltantes"></div>
+    <div class="card"><h3>Faltantes disfrazados</h3>
+      <div class="big">1.134</div>
+      <p>personas figuran con <b>edad = 0</b>, y las preguntas de Sí/No usan 0 para «sin datos». Un conteo de nulos no los detecta: se convirtieron a faltantes.</p></div>
+    <div class="card"><h3>Valores extremos reales</h3>
+      <div class="big">2,2 %</div>
+      <p>tiene más de 64 años (hasta 93). Son edades posibles, no errores de carga, por eso se conservan.</p></div>
+  </div>
+</section>
+
+<section class="alt">
+  <h2><span class="num">4</span>Preparación de los datos</h2>
+  <p class="lead">Todo se ajusta solo con los datos de entrenamiento y se aplica luego a prueba, para que la evaluación no se contamine.</p>
+  <div class="pipe">
+    <div class="step"><i>1</i><b>Separar</b><p>70 % entrenamiento (77.567) y 30 % prueba (33.244), con la misma proporción de condenadas.</p></div>
+    <div class="step"><i>2</i><b>Completar faltantes</b><p>Mediana para números, moda para Sí/No y «Sin dato» para categorías.</p></div>
+    <div class="step"><i>3</i><b>Codificar</b><p>35 variables pasan a 165 columnas numéricas: ordinales, one-hot y codificación especial para el establecimiento.</p></div>
+    <div class="step"><i>4</i><b>Escalar</b><p>Los números quedan en escalas comparables, con un escalado robusto a los valores extremos.</p></div>
+  </div>
+  <div class="callout"><b>Variables nuevas:</b> cantidad de delitos, años detenido/a, federal o provincial, y extranjero/a. Los años de detención resultaron una de las dos señales más fuertes.</div>
+</section>
+
+<section>
+  <h2><span class="num">5</span>¿Hace falta balancear las clases?</h2>
+  <div class="row">
+    <div>
+      <p class="lead">Hay 1,55 condenadas por cada procesada. Probamos duplicar a la minoría (SMOTE) y recortar a la mayoría (undersampling) y comparamos con un modelo de referencia.</p>
+      <div class="callout"><b>Resultado:</b> el F1 queda entre 0,80 y 0,81 en todos los casos. <b>No se remuestrea.</b> Si se entrena un modelo, alcanza con ponderar las clases.</div>
+    </div>
+    <div><img src="assets/balance.png" alt="F1 según balanceo"><div class="cap">F1 macro en prueba, según cómo se trate el desbalance.</div></div>
+  </div>
+</section>
+
+<section class="alt">
+  <h2><span class="num">6</span>¿Qué variables importan?</h2>
+  <div class="row">
+    <div><img src="assets/mi.png" alt="Información mutua"><div class="cap">Información mutua de cada variable con el target.</div></div>
+    <div>
+      <p class="lead">Se compararon ANOVA, chi² e información mutua, y se descartaron las variables redundantes o con poca información.</p>
+      <div class="stat" style="flex-direction:column">
+        <div><b>35 → 19</b><span>variables</span></div>
+        <div><b>165 → 74</b><span>columnas, con solo −0,006 de F1</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="callout"><b>Casi toda la señal está en dos variables:</b> el establecimiento y los años de detención. Provincia y jurisdicción casi no suman información extra: cada establecimiento pertenece a una sola provincia y jurisdicción.</div>
+</section>
+
+<section>
+  <h2><span class="num">7</span>¿Sirve reducir con PCA?</h2>
+  <div class="two">
+    <div><img src="assets/pca.png" alt="Varianza acumulada"><div class="cap">Varianza acumulada según la cantidad de componentes.</div></div>
+    <div><img src="assets/reduccion.png" alt="Comparación"><div class="cap">Desempeño con cada alternativa de reducción.</div></div>
+  </div>
+  <div class="callout"><b>No en este caso.</b> Hacen falta 85 de 165 componentes para explicar el 90 % de la varianza, los componentes mezclan variables y cuestan interpretación, y el F1 baja de 0,81 a 0,76. La selección de variables logra más con menos.</div>
+</section>
+
+<section class="alt">
+  <h2><span class="num">8</span>Conclusiones y advertencias</h2>
+  <ul class="concl">
+    <li>Elegir bien las variables conserva la calidad con menos de la mitad de las columnas; el PCA no.</li>
+    <li>Excluir la fuga de información es lo que da sentido al problema: sin eso, el modelo ya conocería la respuesta.</li>
+    <li class="warn">El modelo se apoya sobre todo en <b>qué establecimiento</b> aloja a cada persona. Aprendería cómo se registran y tramitan las causas en cada lugar, no características de las personas, y no serviría para establecimientos nuevos.</li>
+    <li class="warn">Las comparaciones usan una sola partición y una sola semilla: las diferencias pequeñas no son concluyentes.</li>
+  </ul>
+</section>
+
+<footer>
+  <b>Fuente:</b> SNEEP 2023, Dirección Nacional de Política Criminal, Ministerio de Justicia de la Nación (datos.jus.gob.ar/dataset/sneep). Licencia CC BY 4.0.<br>
+  <b>Código:</b> github.com/leonardobara/ceia-add-tp-integrador-sneep-g7
+</footer>
+</body></html>

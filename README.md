@@ -3,7 +3,7 @@
 
 Análisis exploratorio y preparación para modelado del **censo 2023 del Sistema Nacional de Estadísticas sobre Ejecución de la Pena (SNEEP)**.
 
-**Integrantes:** Leonardo Barahona · Braian Torrealba
+**Integrantes:** Leonardo Barahona · Brayan Torrealba
 
 ---
 
