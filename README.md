@@ -27,18 +27,21 @@ Análisis exploratorio y preparación para modelado del **censo 2023 del Sistema
 
 ```
 ├── datos/
-│   ├── raw/                    # censo original (no versionado)
-│   └── processed/              # salidas del preprocesamiento
+│   ├── raw/                    # censo original sneep-2023.csv (versionado)
+│   └── processed/              # X/y train y test (parquet), salidas de 02
 ├── docs/
-│   └── diccionario-datos.md
+│   ├── diccionario-datos.md
+│   ├── decisiones.md           # decisiones y pendientes por etapa
+│   └── guia-de-estudio.md
 ├── informe/
 │   ├── diapositivas/           # entregas parciales
-│   └── infografia/             # entrega final
+│   └── infografia/             # entrega final (HTML, PNG, PDF y script generador)
 ├── notebooks/
-│   ├── 00-caracterizacion.ipynb     ✅ actividad grupal 2
-│   ├── 01-eda.ipynb                 
-│   ├── 02-preprocesamiento.ipynb    
-│   └── 03-seleccion-features.ipynb  
+│   ├── 00-caracterizacion.ipynb     # carga, tipos, nulos, cardinalidad
+│   ├── 00b-seleccion-target.ipynb   # problema de ML, target y leakage
+│   ├── 01-eda.ipynb                 # univariado, bivariado, faltantes, outliers
+│   ├── 02-preprocesamiento.ipynb    # limpieza, split, imputación, escalado, codificación, balanceo
+│   └── 03-seleccion-features.ipynb  # Spearman, V de Cramér, ANOVA, chi², MI, PCA
 ├── src/sneep/                  # funciones compartidas (carga de datos, rutas)
 └── pyproject.toml / uv.lock
 ```
@@ -50,12 +53,12 @@ Análisis exploratorio y preparación para modelado del **censo 2023 del Sistema
 Requiere [uv](https://docs.astral.sh/uv/) y Python 3.11–3.12.
 
 ```bash
-git clone https://github.com/<usuario>/perfil-penitenciario-sneep.git
-cd perfil-penitenciario-sneep
+git clone https://github.com/leonardobara/ceia-add-tp-integrador-sneep-g7.git
+cd ceia-add-tp-integrador-sneep-g7
 uv sync
 ```
 
-1. Descargar los datos siguiendo [`datos/README.md`](datos/README.md).
+1. El censo ya está en `datos/raw/sneep-2023.csv`. Si hace falta volver a descargarlo, ver [`datos/README.md`](datos/README.md).
 2. Abrir los notebooks en orden (VS Code / Cursor con el kernel `.venv`, o `uv run jupyter lab`).
 
 ---
@@ -63,11 +66,15 @@ uv sync
 ## 🗺️ Avance
 
 - [x] Caracterización inicial del dataset
-- [ ] EDA: univariado, bivariado, asociación, faltantes y outliers
-- [ ] Planteo del problema de ML y split train/test
-- [ ] Preprocesamiento: outliers, faltantes, codificación, escalamiento, balanceo
-- [ ] Selección de features
-- [ ] Infografía
+- [x] EDA: univariado, bivariado, asociación, faltantes y outliers
+- [x] Planteo del problema de ML (clasificación binaria: condenado vs. procesado) y split train/test 70/30
+- [x] Preprocesamiento: outliers, faltantes, codificación, escalamiento, balanceo
+- [x] Selección de features y PCA
+- [x] Infografía
+- [ ] Pasar a NaN los 240 casos con detención antes de los 16 años y reejecutar `02` y `03`
+- [ ] Formulario de entrega
+
+El detalle por ítem de la consigna está en [`CONSIGNA.md`](CONSIGNA.md).
 
 ## 📅 Fechas
 
